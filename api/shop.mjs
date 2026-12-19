@@ -43,8 +43,8 @@ async function checkout(req,res){
   phone_number_collection:{enabled:true},
   metadata:{shop:'vestlien',lang:body.lang,cart:lines.map(l=>[l.id,l.color,l.size,l.q].join(':')).join(',')},
   payment_intent_data:{metadata:{shop:'vestlien'}},
-  success_url:SITE+m.base+'takk/{CHECKOUT_SESSION_ID}',
-  cancel_url:SITE+m.base+'kasse'
+  success_url:SITE+m.base+'#/takk/{CHECKOUT_SESSION_ID}',
+  cancel_url:SITE+m.base+'#/kasse'
  }
  if(params.metadata.cart.length>490)return send(res,400,{error:'For mange varer'})
  try{const s=await stripe('checkout/sessions',params,crypto.createHash('sha256').update(JSON.stringify(params)+Math.floor(Date.now()/600000)).digest('hex'));return send(res,200,{url:s.url})}
