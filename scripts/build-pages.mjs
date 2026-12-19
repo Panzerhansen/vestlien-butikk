@@ -129,6 +129,8 @@ for(const k of ['frakt','retur','storrelser']){
 }
 // 404
 {const r=await render('/finnes-ikke');page_({route:'/404',title:'Fant ikke siden | Vestlien Marketing Merch',desc:'Siden finnes ikke. Se hele kolleksjonen av klær og kopper for markedsførere.',html:r.html,ld:null,robots:'noindex,follow'})}
+// Kassen (statisk kopi av malen, noindex)
+writeFileSync(path.join(PUB,'kasse.html'),tpl.replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex,follow">').replace(/<title>[\s\S]*?<\/title>/,'<title>Kasse | Vestlien Marketing Merch</title>'))
 // Forsiden (beholder head og schema fra malen, fyller bare innholdet)
 {const r=await render('/');writeFileSync(tplPath,tpl.replace('<!--prerender--><!--/prerender-->',`<!--prerender-->${r.html}<!--/prerender-->`))}
 urls.unshift({loc:SITE+'/'})
