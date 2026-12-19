@@ -7,11 +7,19 @@ export const DARK=new Set(['navy','svart','skog'])
 // id: [kategori, motiv, farger, navn]
 export const PRODUCTS={
  'it-depends':['t-skjorter','depends',['hvit','navy','svart'],{no:'It depends.'}],
+ 'det-kommer-an-pa':['t-skjorter','kommeran',['hvit','navy','svart'],{no:'Det kommer an på.'}],
  'last-click-lyver':['t-skjorter','lastclick',['navy','hvit','gra'],{no:'Last click lyver'}],
  'rabatt-er-ikke-en-strategi':['t-skjorter','rabatt',['sand','hvit','svart'],{no:'Rabatt er ikke en strategi'}],
+ 'utm-eller-det-skjedde-ikke':['t-skjorter','utm',['navy','hvit','gra'],{no:'UTM eller det skjedde ikke'}],
+ 'korrelasjon-er-ikke-kausalitet':['t-skjorter','korr',['hvit','svart','sand'],{no:'Korrelasjon er ikke kausalitet'}],
+ 'noindex-nofollow-nofun':['t-skjorter','noindex',['svart','navy','gra'],{no:'noindex, nofollow, nofun'}],
+ 'forutsigbart-irrasjonell':['t-skjorter','irrasjonell',['sand','hvit','navy'],{no:'Forutsigbart irrasjonell'}],
  'seo-er-ikke-dodt':['hoodies','seo',['navy','svart','skog'],{no:'SEO er ikke dødt'}],
- 'nar-himmelen-stopper':['hoodies','himmel',['navy','svart','gra'],{no:'Når himmelen stopper'}],
- 'ctr-caps':['capser','ctr',['navy','hvit','svart'],{no:'CTR caps'}]
+ 'kan-du-gjore-logoen-storre':['hoodies','logo',['navy','svart','gra'],{no:'Kan du gjøre logoen større?'}],
+ 'inkrementelt-eller-ingenting':['hoodies','inkr',['svart','skog','navy'],{no:'Inkrementelt eller ingenting'}],
+ 'organisk-rekkevidde':['hoodies','algo',['gra','navy','svart'],{no:'Organisk rekkevidde: 2 %'}],
+ 'ctr-caps':['capser','ctr',['navy','hvit','svart'],{no:'CTR caps'}],
+ 'roas-caps':['capser','roas',['svart','navy','hvit'],{no:'ROAS caps'}]
 }
 export const COLOR_NAMES={navy:'Marine',svart:'Svart',hvit:'Hvit',gra:'Gråmelert',skog:'Skoggrønn',sand:'Sand'}
 // Gelato productUid per kategori og farge. {size} byttes med størrelsen (små bokstaver).
