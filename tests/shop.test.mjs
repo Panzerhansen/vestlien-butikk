@@ -14,3 +14,4 @@ test('kasse er stengt uten nøkkel',async()=>{const r=await call('/api/shop?a=ch
 test('usignert webhook avvises',async()=>{const r=await call('/api/shop?a=webhook',{method:'POST',body:'{}'});assert.equal(r.code,400)})
 test('pris fra katalogen',()=>{const c=priceCart('no',[{id:'it-depends',c:'hvit',s:'M',q:2},{id:'ctr-caps',c:'svart',s:'One size',q:1}]);assert.equal(c.subtotal,997);assert.equal(c.shipping,0)})
 test('ukjent vare avvises',()=>{assert.throws(()=>priceCart('no',[{id:'kjop-dippen',c:'navy',s:'M',q:1}]))})
+test('kopp prises og har Gelato-produkt',async()=>{const {gelatoUid,printUrl,catalogReady}=await import('../catalog.mjs');const c=priceCart('no',[{id:'zero-tap-coffee',c:'svart',s:'325 ml',q:2}]);assert.equal(c.subtotal,498);assert.equal(gelatoUid('kopper','svart','325 ml'),'mug_product_msz_11-oz_mmat_ceramic-black_cl_4-0');assert.ok(printUrl('no','zerotap','svart').endsWith('zerotap-dark.png'));assert.ok(catalogReady())})

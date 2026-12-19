@@ -1,8 +1,8 @@
 // Katalog for nettbutikk.vestlien.no. Prisene her er fasit; kurven i nettleseren stoles aldri på.
 export const MARKETS={
- no:{currency:'nok',locale:'nb',country:'NO',prices:{'t-skjorter':349,hoodies:699,capser:299},free:799,ship:79,home:60,base:'/'}
+ no:{currency:'nok',locale:'nb',country:'NO',prices:{'t-skjorter':349,hoodies:699,capser:299,kopper:249},free:799,ship:79,home:60,base:'/'}
 }
-export const SIZES={'t-skjorter':['S','M','L','XL','XXL'],hoodies:['S','M','L','XL','XXL'],capser:['One size']}
+export const SIZES={'t-skjorter':['S','M','L','XL','XXL'],hoodies:['S','M','L','XL','XXL'],capser:['One size'],kopper:['325 ml']}
 export const DARK=new Set(['navy','svart','skog'])
 // id: [kategori, motiv, farger, navn]
 export const PRODUCTS={
@@ -19,7 +19,12 @@ export const PRODUCTS={
  'inkrementelt-eller-ingenting':['hoodies','inkr',['svart','skog','navy'],{no:'Inkrementelt eller ingenting'}],
  'organisk-rekkevidde':['hoodies','algo',['gra','navy','svart'],{no:'Organisk rekkevidde: 2 %'}],
  'ctr-caps':['capser','ctr',['navy','hvit','svart'],{no:'CTR caps'}],
- 'roas-caps':['capser','roas',['svart','navy','hvit'],{no:'ROAS caps'}]
+ 'roas-caps':['capser','roas',['svart','navy','hvit'],{no:'ROAS caps'}],
+ 'zero-tap-coffee':['kopper','zerotap',['svart','hvit'],{no:'Zero-tap coffee'}],
+ 'kaffe-forst-sa-attribusjon':['kopper','attr',['svart','hvit'],{no:'Kaffe først. Så attribusjon.'}],
+ 'bounce-rate-null':['kopper','bounce',['hvit','svart'],{no:'Bounce rate: 0 %'}],
+ 'ab-testet-kaffe-vant':['kopper','abtest',['svart','hvit'],{no:'A/B-testet. Kaffe vant.'}],
+ 'sokeintensjon-kaffe':['kopper','intent',['hvit','svart'],{no:'Søkeintensjon: kaffe'}]
 }
 export const COLOR_NAMES={navy:'Marine',svart:'Svart',hvit:'Hvit',gra:'Gråmelert',skog:'Skoggrønn',sand:'Sand'}
 // Gelato productUid per kategori og farge. {size} byttes med størrelsen (små bokstaver).
@@ -27,11 +32,14 @@ export const COLOR_NAMES={navy:'Marine',svart:'Svart',hvit:'Hvit',gra:'Gråmeler
 const TEE=c=>'apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_heavy-weight_gsi_{size}_gco_'+c+'_gpr_4-0_gildan_5000'
 const HOOD=c=>'apparel_product_gca_hoodie_gsc_pullover_gcu_unisex_gqa_classic_gsi_{size}_gco_'+c+'_gpr_4-0_gildan_18500'
 const CAP=c=>'apparel_product_gca_hat_gsc_dad-hat_gcu_unisex_gqa_classic_gsi_onesize_gco_'+c+'_gpr_4-0-emb_yupoong_6245cm'
+// Kaffekopp 11 oz (325 ml), helomslag 200 x 96 mm. Svart = svart innside og hank, trykket med mørk bakgrunn.
+const MUG=c=>'mug_product_msz_11-oz_mmat_ceramic-'+c+'_cl_4-0'
 // Hentet fra Gelatos katalog 19.12.2026: Gildan 5000 (S-5XL), Gildan 18500 (S-5XL), Yupoong 6245CM dad hat (brodert).
 export const GELATO_UID={
  't-skjorter':{hvit:TEE('white'),navy:TEE('navy'),svart:TEE('black'),gra:TEE('sport-grey'),sand:TEE('sand')},
  hoodies:{navy:HOOD('navy'),svart:HOOD('black'),skog:HOOD('forest-green'),gra:HOOD('sport-grey')},
- capser:{navy:CAP('navy'),hvit:CAP('white'),svart:CAP('black')}
+ capser:{navy:CAP('navy'),hvit:CAP('white'),svart:CAP('black')},
+ kopper:{svart:MUG('black'),hvit:MUG('white')}
 }
 export const PRINT_BASE='https://nettbutikk.vestlien.no/print/'
 export function printUrl(lang,art,color){return PRINT_BASE+art+'-'+(DARK.has(color)?'dark':'light')+'.png'}
