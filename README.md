@@ -1,7 +1,7 @@
 # Vestlien Butikk (nettbutikk.vestlien.no)
 
 Merch knyttet til kurs.vestlien.no og bok.vestlien.no. Statisk side (public/index.html) + én funksjon (api/shop.mjs).
-Kassen står i demomodus til `SHOP_STRIPE_KEY` er satt.
+Kassen åpner når SHOP_STRIPE_KEY er satt og alle produkter har Gelato-ID (catalog.mjs).
 
 ## Miljøvariabler (Vercel)
 - `SHOP_STRIPE_KEY`: Stripe-nøkkel fra Vestlien-kontoen (samme som kurs og bok). sk_test_ til testing.
@@ -11,4 +11,4 @@ Kassen står i demomodus til `SHOP_STRIPE_KEY` er satt.
 - `SHOP_FORCE_OPEN=1`: åpner kassen med live-nøkkel før alle Gelato-produkter er fylt inn.
 
 ## Gjenstår før ekte salg
-Gelato productUid i catalog.mjs (GELATO_UID), trykkfiler i public/print/<motiv>-dark|light.png, fjerne noindex.
+Gelato productUid og trykkfiler er på plass (19.12.2026). Sett GELATO_ORDER_TYPE=order for automatisk produksjon.

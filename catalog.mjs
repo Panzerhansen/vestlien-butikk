@@ -2,7 +2,7 @@
 export const MARKETS={
  no:{currency:'nok',locale:'nb',country:'NO',prices:{'t-skjorter':349,hoodies:699,capser:299},free:799,ship:79,home:60,base:'/'}
 }
-export const SIZES={'t-skjorter':['XS','S','M','L','XL','XXL'],hoodies:['S','M','L','XL','XXL'],capser:['One size']}
+export const SIZES={'t-skjorter':['S','M','L','XL','XXL'],hoodies:['S','M','L','XL','XXL'],capser:['One size']}
 export const DARK=new Set(['navy','svart','skog'])
 // id: [kategori, motiv, farger, navn]
 export const PRODUCTS={
@@ -11,17 +11,25 @@ export const PRODUCTS={
  'rabatt-er-ikke-en-strategi':['t-skjorter','rabatt',['sand','hvit','svart'],{no:'Rabatt er ikke en strategi'}],
  'seo-er-ikke-dodt':['hoodies','seo',['navy','svart','skog'],{no:'SEO er ikke dødt'}],
  'nar-himmelen-stopper':['hoodies','himmel',['navy','svart','gra'],{no:'Når himmelen stopper'}],
- 'ctr-caps':['capser','ctr',['navy','hvit','skog'],{no:'CTR caps'}]
+ 'ctr-caps':['capser','ctr',['navy','hvit','svart'],{no:'CTR caps'}]
 }
 export const COLOR_NAMES={navy:'navy',svart:'black',hvit:'white',gra:'heather grey',skog:'forest green',sand:'sand'}
 // Gelato productUid per kategori og farge. {size} byttes med størrelsen (små bokstaver).
 // Samme Gelato-konto som Trendfyr, så verdiene kan kopieres derfra. Tom verdi = ordren stoppes og logges.
-export const GELATO_UID={'t-skjorter':{},hoodies:{},capser:{}}
+const TEE=c=>'apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_heavy-weight_gsi_{size}_gco_'+c+'_gpr_4-0_gildan_5000'
+const HOOD=c=>'apparel_product_gca_hoodie_gsc_pullover_gcu_unisex_gqa_classic_gsi_{size}_gco_'+c+'_gpr_4-0_gildan_18500'
+const CAP=c=>'apparel_product_gca_hat_gsc_dad-hat_gcu_unisex_gqa_classic_gsi_onesize_gco_'+c+'_gpr_4-0-emb_yupoong_6245cm'
+// Hentet fra Gelatos katalog 19.12.2026: Gildan 5000 (S-5XL), Gildan 18500 (S-5XL), Yupoong 6245CM dad hat (brodert).
+export const GELATO_UID={
+ 't-skjorter':{hvit:TEE('white'),navy:TEE('navy'),svart:TEE('black'),gra:TEE('sport-grey'),sand:TEE('sand')},
+ hoodies:{navy:HOOD('navy'),svart:HOOD('black'),skog:HOOD('forest-green'),gra:HOOD('sport-grey')},
+ capser:{navy:CAP('navy'),hvit:CAP('white'),svart:CAP('black')}
+}
 export const PRINT_BASE='https://nettbutikk.vestlien.no/print/'
 export function printUrl(lang,art,color){return PRINT_BASE+art+'-'+(DARK.has(color)?'dark':'light')+'.png'}
 export function gelatoUid(cat,color,size){
  const t=GELATO_UID[cat]?.[color];if(!t)return ''
- return t.replace('{size}',size==='One size'?'one-size':size.toLowerCase())
+ return t.replace('{size}',size==='XXL'?'2xl':size.toLowerCase())
 }
 export function priceCart(lang,items){
  const m=MARKETS[lang];if(!m)throw Error('Ukjent marked')
