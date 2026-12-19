@@ -7,7 +7,7 @@
 import crypto from 'node:crypto'
 import {MARKETS,PRODUCTS,COLOR_NAMES,priceCart,gelatoUid,printUrl,catalogReady} from '../catalog.mjs'
 const key=process.env.SHOP_STRIPE_KEY||'',whsec=process.env.SHOP_STRIPE_WEBHOOK_SECRET||'',gkey=process.env.GELATO_API_KEY||''
-const orderType=process.env.GELATO_ORDER_TYPE==='order'?'order':'draft'
+const orderType=(process.env.GELATO_ORDER_TYPE||'').trim().toLowerCase()==='draft'?'draft':'order'
 // Live-nøkkel åpner kassen først når katalogen er komplett (SHOP_FORCE_OPEN=1 overstyrer).
 const open=()=>!!key&&(key.includes('_test_')||catalogReady()||process.env.SHOP_FORCE_OPEN==='1')
 const SITE='https://nettbutikk.vestlien.no'
