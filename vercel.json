@@ -37,11 +37,11 @@
   "rewrites": [
     {
       "source": "/kasse",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/takk/:id",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ]
 }
