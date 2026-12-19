@@ -1,4 +1,4 @@
-# Vestlien Butikk (nettbutikk.vestlien.no)
+# Vestlien Marketing Merch (nettbutikk.vestlien.no)
 
 Merch knyttet til kurs.vestlien.no og bok.vestlien.no. Statisk side (public/index.html) + én funksjon (api/shop.mjs).
 Kassen åpner når SHOP_STRIPE_KEY er satt og alle produkter har Gelato-ID (catalog.mjs).

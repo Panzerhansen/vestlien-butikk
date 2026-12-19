@@ -1,4 +1,4 @@
-// Vestlien Butikk (nettbutikk.vestlien.no): Stripe Checkout inn, Gelato-ordre ut.
+// Vestlien Marketing Merch (nettbutikk.vestlien.no): Stripe Checkout inn, Gelato-ordre ut.
 // Miljøvariabler (Vercel):
 //  SHOP_STRIPE_KEY            sk_test_/rk_test_ til testing, sk_live_/rk_live_ når butikken åpner. Uten den er kassen i demomodus.
 //  SHOP_STRIPE_WEBHOOK_SECRET whsec_ fra webhooken https://nettbutikk.vestlien.no/api/shop?a=webhook (Vestlien-kontoen i Stripe)
