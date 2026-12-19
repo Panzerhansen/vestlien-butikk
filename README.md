@@ -12,3 +12,15 @@ Kassen åpner når SHOP_STRIPE_KEY er satt og alle produkter har Gelato-ID (cata
 
 ## Gjenstår før ekte salg
 Gelato productUid og trykkfiler er på plass (19.12.2026). Ordrene går rett til produksjon (sett GELATO_ORDER_TYPE=draft for utkast).
+
+## Sider for Google (19.12.2026)
+Butikken bruker ekte URL-er (/produkt/<id>, /kategori/<k>, /info/<k>) i stedet for #/-lenker. Gamle #/-lenker sendes videre i nettleseren.
+Hver side er forhåndsrendret til statisk HTML med egen tittel, metabeskrivelse, canonical, Open Graph og schema (Product med Offer, frakt og returvilkår, CollectionPage, BreadcrumbList).
+Produktbilder (ett per farge) ligger i public/bilder/, og sitemap.xml har alle sider med bilder.
+
+**Kjør byggeskriptet på nytt når produkter, tekster eller priser endres i public/index.html:**
+```
+npm i --prefix /tmp/byggeverktoy playwright-core @fontsource/geist @fontsource/geist-mono @fontsource/instrument-serif
+NODE_PATH=/tmp/byggeverktoy/node_modules node scripts/build-pages.mjs
+```
+Krever Google Chrome (sett CHROME=/sti/til/chrome ved behov). Husk også catalog.mjs (prisene der er fasit i kassen).

@@ -18,11 +18,30 @@
           "value": "strict-origin-when-cross-origin"
         }
       ]
+    },
+    {
+      "source": "/bilder/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
     }
   ],
   "functions": {
     "api/**/*.mjs": {
       "maxDuration": 60
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/kasse",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/takk/:id",
+      "destination": "/index.html"
+    }
+  ]
 }
