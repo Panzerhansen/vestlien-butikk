@@ -13,7 +13,7 @@ export const PRODUCTS={
  'nar-himmelen-stopper':['hoodies','himmel',['navy','svart','gra'],{no:'Når himmelen stopper'}],
  'ctr-caps':['capser','ctr',['navy','hvit','svart'],{no:'CTR caps'}]
 }
-export const COLOR_NAMES={navy:'navy',svart:'black',hvit:'white',gra:'heather grey',skog:'forest green',sand:'sand'}
+export const COLOR_NAMES={navy:'Marine',svart:'Svart',hvit:'Hvit',gra:'Gråmelert',skog:'Skoggrønn',sand:'Sand'}
 // Gelato productUid per kategori og farge. {size} byttes med størrelsen (små bokstaver).
 // Samme Gelato-konto som Trendfyr, så verdiene kan kopieres derfra. Tom verdi = ordren stoppes og logges.
 const TEE=c=>'apparel_product_gca_t-shirt_gsc_crewneck_gcu_unisex_gqa_heavy-weight_gsi_{size}_gco_'+c+'_gpr_4-0_gildan_5000'

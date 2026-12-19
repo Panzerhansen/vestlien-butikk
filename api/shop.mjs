@@ -37,7 +37,7 @@ async function checkout(req,res){
  const names=['Hentested','Hjemlevering']
  const params={
   mode:'payment',locale:m.locale,
-  line_items:Object.fromEntries(lines.map((l,i)=>[i,{quantity:l.q,price_data:{currency:cur,unit_amount:minor(l.unit),product_data:{name:l.name,description:COLOR_NAMES[l.color]+' · '+l.size}}}])),
+  line_items:Object.fromEntries(lines.map((l,i)=>[i,{quantity:l.q,price_data:{currency:cur,unit_amount:minor(l.unit),product_data:{name:l.name,description:COLOR_NAMES[l.color]+' · '+(l.size==='One size'?'Én størrelse':l.size)}}}])),
   shipping_address_collection:{allowed_countries:{0:m.country}},
   shipping_options:{0:ship(names[0],shipping,5,9),1:ship(names[1],shipping+m.home,5,9)},
   phone_number_collection:{enabled:true},
