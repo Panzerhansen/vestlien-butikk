@@ -124,13 +124,13 @@ for(const k of ['alle',...Object.keys(CAT)]){
 for(const k of ['frakt','retur','storrelser']){
  const route='/info/'+k,url=SITE+route,r=await render(route)
  const text=await page.evaluate(()=>document.querySelector('#app p')?.textContent||'')
- page_({route,title:r.title,desc:cut(text),html:r.html,ld:[crumb([['Butikk',SITE+'/'],[r.title.split(' | ')[0],url]])]})
+ page_({route,title:r.title,desc:cut(text),html:r.html,ld:[crumb([['Butikk',SITE+'/'],[r.title.split(' - ').slice(0,-1).join(' - '),url]])]})
  urls.push({loc:url})
 }
 // 404
-{const r=await render('/finnes-ikke');page_({route:'/404',title:'Fant ikke siden | Vestlien Marketing Merch',desc:'Siden finnes ikke. Se hele kolleksjonen av klær og kopper for markedsførere.',html:r.html,ld:null,robots:'noindex,follow'})}
+{const r=await render('/finnes-ikke');page_({route:'/404',title:'Fant ikke siden - Vestlien Marketing Merch',desc:'Siden finnes ikke. Se hele kolleksjonen av klær og kopper for markedsførere.',html:r.html,ld:null,robots:'noindex,follow'})}
 // Kassen (statisk kopi av malen, noindex)
-writeFileSync(path.join(PUB,'kasse.html'),tpl.replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex,follow">').replace(/<title>[\s\S]*?<\/title>/,'<title>Kasse | Vestlien Marketing Merch</title>'))
+writeFileSync(path.join(PUB,'kasse.html'),tpl.replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex,follow">').replace(/<title>[\s\S]*?<\/title>/,'<title>Kasse - Vestlien Marketing Merch</title>'))
 // Forsiden (beholder head og schema fra malen, fyller bare innholdet)
 {const r=await render('/');writeFileSync(tplPath,tpl.replace('<!--prerender--><!--/prerender-->',`<!--prerender-->${r.html}<!--/prerender-->`))}
 urls.unshift({loc:SITE+'/'})

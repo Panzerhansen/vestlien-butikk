@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kaffe først. Så attribusjon. - kopp | Vestlien Marketing Merch</title>
+<title>Kopp «Kaffe først. Så attribusjon.» - Vestlien Marketing Merch</title>
 <meta name="description" content="Kopp «Kaffe først. Så attribusjon.» til 249 kr. Ingen bør åpne en attribusjonsrapport på tom mage. Trykkes på bestilling, fri frakt over 799 kr.">
 <link rel="canonical" href="https://nettbutikk.vestlien.no/produkt/kaffe-forst-sa-attribusjon">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="Vestlien Marketing Merch">
 <meta property="og:locale" content="nb_NO">
 <meta property="og:url" content="https://nettbutikk.vestlien.no/produkt/kaffe-forst-sa-attribusjon">
-<meta property="og:title" content="Kaffe først. Så attribusjon. - kopp | Vestlien Marketing Merch">
+<meta property="og:title" content="Kopp «Kaffe først. Så attribusjon.» - Vestlien Marketing Merch">
 <meta property="og:description" content="Kopp «Kaffe først. Så attribusjon.» til 249 kr. Ingen bør åpne en attribusjonsrapport på tom mage. Trykkes på bestilling, fri frakt over 799 kr.">
 <meta property="og:image" content="https://nettbutikk.vestlien.no/bilder/kaffe-forst-sa-attribusjon-svart.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
 <meta property="og:image:alt" content="Kopp med motivet Kaffe først. Så attribusjon.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kaffe først. Så attribusjon. - kopp | Vestlien Marketing Merch">
+<meta name="twitter:title" content="Kopp «Kaffe først. Så attribusjon.» - Vestlien Marketing Merch">
 <meta name="twitter:description" content="Kopp «Kaffe først. Så attribusjon.» til 249 kr. Ingen bør åpne en attribusjonsrapport på tom mage. Trykkes på bestilling, fri frakt over 799 kr.">
 <meta name="twitter:image" content="https://nettbutikk.vestlien.no/bilder/kaffe-forst-sa-attribusjon-svart.jpg">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -413,12 +413,13 @@ const SITE='Vestlien Marketing Merch',T0=document.title
 const ENTALL={'t-skjorter':'t-skjorte',hoodies:'hoodie',capser:'caps',kopper:'kopp'}
 function setTitle(r,a){
  let t=T0
- if(r==='kategori')t=(CAT[a]?CAT[a][0]:'Alle produkter')+' | '+SITE
- else if(r==='produkt'){const p=find(a);t=p?p.n+' - '+ENTALL[p.k]+' | '+SITE:'Fant ikke siden | '+SITE}
- else if(r==='kasse')t='Kasse | '+SITE
- else if(r==='takk')t='Takk for bestillingen | '+SITE
- else if(r==='info'){const h=app.querySelector('h1');t=(h?h.textContent:'Info')+' | '+SITE}
- else if(r)t='Fant ikke siden | '+SITE
+ const KT={alle:'Klær og kopper for markedsførere','t-skjorter':'T-skjorter for markedsførere',hoodies:'Hoodies for markedsførere',capser:'Caps for markedsførere',kopper:'Kaffekopper for markedsførere'}
+ if(r==='kategori')t=(KT[a]||'Klær og kopper for markedsførere')+' - '+SITE
+ else if(r==='produkt'){const p=find(a),e=p&&ENTALL[p.k];t=p?e[0].toUpperCase()+e.slice(1)+' «'+p.n+'» - '+SITE:'Fant ikke siden - '+SITE}
+ else if(r==='kasse')t='Kasse - '+SITE
+ else if(r==='takk')t='Takk for bestillingen - '+SITE
+ else if(r==='info'){const h=app.querySelector('h1');t=(h?h.textContent:'Info')+' - '+SITE}
+ else if(r)t='Fant ikke siden - '+SITE
  document.title=t
 }
 function go(path){if(path!==location.pathname)history.pushState(null,'',path);route()}

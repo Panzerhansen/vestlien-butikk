@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Kasse | Vestlien Marketing Merch</title>
+<title>Kasse - Vestlien Marketing Merch</title>
 <meta name="description" content="T-skjorter, hoodies, caps og kaffekopper med motiver fra kursene og bøkene til Marius Vestlien. Trykkes på bestilling, fri frakt over 799 kr.">
 <link rel="canonical" href="https://nettbutikk.vestlien.no/">
 <meta name="robots" content="noindex,follow">
@@ -30,7 +30,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebSite","@id":"https://nettbutikk.vestlien.no/#website","name":"Vestlien Marketing Merch","alternateName":["Vestlien Merch","Vestlien Marketing Merch"],"url":"https://nettbutikk.vestlien.no/","inLanguage":"nb-NO","publisher":{"@id":"https://nettbutikk.vestlien.no/#store"}},
+{"@type":"WebSite","@id":"https://nettbutikk.vestlien.no/#website","name":"Vestlien Marketing Merch","alternateName":"Vestlien Merch","url":"https://nettbutikk.vestlien.no/","inLanguage":"nb-NO","publisher":{"@id":"https://nettbutikk.vestlien.no/#store"}},
 {"@type":"OnlineStore","@id":"https://nettbutikk.vestlien.no/#store","name":"Vestlien Marketing Merch","url":"https://nettbutikk.vestlien.no/","logo":"https://nettbutikk.vestlien.no/icon-512.png","image":"https://nettbutikk.vestlien.no/og-vestlien-butikk.jpg","description":"T-skjorter, hoodies, caps og kaffekopper for markedsførere, knyttet til kursene på kurs.vestlien.no og bøkene på bok.vestlien.no.","currenciesAccepted":"NOK","areaServed":"NO","founder":{"@type":"Person","name":"Marius Vestlien Hansen","url":"https://mariusvestlien.no/"}},
 {"@type":"FAQPage","@id":"https://nettbutikk.vestlien.no/#faq","mainEntity":[{"@type":"Question","name":"Hvem står bak butikken?","acceptedAnswer":{"@type":"Answer","text":"Vestlien Marketing Merch drives av Marius Vestlien Hansen, som også står bak kursene på kurs.vestlien.no og bøkene på bok.vestlien.no. Motivene er laget for markedsførere, SEO-folk og annonsører, og alle tekstene kommer fra faget."}},{"@type":"Question","name":"Hvordan lages plaggene?","acceptedAnswer":{"@type":"Answer","text":"Plaggene trykkes eller broderes først når du bestiller, hos en trykkpartner nær deg. T-skjortene er i tung bomull, hettegenserne har børstet innside, og capsene har brodert motiv. Det finnes ikke noe lager som må selges ut på salg."}},{"@type":"Question","name":"Hvor lang tid tar leveringen?","acceptedAnswer":{"@type":"Answer","text":"Produksjonen tar 2 til 4 virkedager, og du har plagget normalt innen 5 til 9 virkedager. Frakt koster 79 kr, og er gratis når du handler for 799 kr eller mer."}},{"@type":"Question","name":"Kan jeg bytte størrelse eller returnere?","acceptedAnswer":{"@type":"Answer","text":"Ja. Feil størrelse kan byttes innen 30 dager, og som forbruker har du 14 dagers angrerett. Er det feil på trykket eller plagget, lager vi et nytt uten kostnad for deg."}}]}
 ]}
@@ -410,12 +410,13 @@ const SITE='Vestlien Marketing Merch',T0=document.title
 const ENTALL={'t-skjorter':'t-skjorte',hoodies:'hoodie',capser:'caps',kopper:'kopp'}
 function setTitle(r,a){
  let t=T0
- if(r==='kategori')t=(CAT[a]?CAT[a][0]:'Alle produkter')+' | '+SITE
- else if(r==='produkt'){const p=find(a);t=p?p.n+' - '+ENTALL[p.k]+' | '+SITE:'Fant ikke siden | '+SITE}
- else if(r==='kasse')t='Kasse | '+SITE
- else if(r==='takk')t='Takk for bestillingen | '+SITE
- else if(r==='info'){const h=app.querySelector('h1');t=(h?h.textContent:'Info')+' | '+SITE}
- else if(r)t='Fant ikke siden | '+SITE
+ const KT={alle:'Klær og kopper for markedsførere','t-skjorter':'T-skjorter for markedsførere',hoodies:'Hoodies for markedsførere',capser:'Caps for markedsførere',kopper:'Kaffekopper for markedsførere'}
+ if(r==='kategori')t=(KT[a]||'Klær og kopper for markedsførere')+' - '+SITE
+ else if(r==='produkt'){const p=find(a),e=p&&ENTALL[p.k];t=p?e[0].toUpperCase()+e.slice(1)+' «'+p.n+'» - '+SITE:'Fant ikke siden - '+SITE}
+ else if(r==='kasse')t='Kasse - '+SITE
+ else if(r==='takk')t='Takk for bestillingen - '+SITE
+ else if(r==='info'){const h=app.querySelector('h1');t=(h?h.textContent:'Info')+' - '+SITE}
+ else if(r)t='Fant ikke siden - '+SITE
  document.title=t
 }
 function go(path){if(path!==location.pathname)history.pushState(null,'',path);route()}
