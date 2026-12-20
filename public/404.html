@@ -416,7 +416,7 @@ function setTitle(r,a){
 function go(path){if(path!==location.pathname)history.pushState(null,'',path);route()}
 const ROUTES=/^\/(kategori|produkt|info|kasse|takk)?(\/|$)/
 document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('a[href]');if(!l||l.target||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const u=new URL(l.href,location.href);if(u.origin!==location.origin||!ROUTES.test(u.pathname)||/\.[a-z0-9]+$/i.test(u.pathname))return;e.preventDefault();go(u.pathname)})
-function setMeta(){const c=document.querySelector('link[rel=canonical]');if(c)c.href=location.origin+location.pathname;const ou=document.querySelector('meta[property="og:url"]');if(ou)ou.content=location.origin+location.pathname}
+function setMeta(){const rb=document.querySelector('meta[name=robots]'),[,r1]=location.pathname.split('/');if(rb)rb.content=(r1==='kasse'||r1==='takk'||document.title.startsWith('Fant ikke siden'))?'noindex,follow':'index,follow,max-image-preview:large';const c=document.querySelector('link[rel=canonical]');if(c)c.href=location.origin+location.pathname;const ou=document.querySelector('meta[property="og:url"]');if(ou)ou.content=location.origin+location.pathname}
 function route(){
  const [,r,a]=(location.pathname.replace(/\/+$/,'')||'/').split('/')
  document.querySelectorAll('#pills a').forEach(x=>x.classList.toggle('on',x.dataset.k!==undefined&&(r==='kategori'?x.dataset.k===a:!r&&x.dataset.k==='')))
