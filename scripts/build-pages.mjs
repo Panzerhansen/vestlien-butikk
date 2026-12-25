@@ -41,8 +41,8 @@ await page.goto(BASE+'/')
 await page.addStyleTag({content:FONTS})
 await page.evaluate(()=>document.fonts.ready)
 
-const data=await page.evaluate(()=>({P,CAT,ENTALL,FREE,CN}))
-const {P,CAT,ENTALL,FREE,CN}=data
+const data=await page.evaluate(()=>({P,CAT,ENTALL,FREE,CN,MAT,SIZES}))
+const {P,CAT,ENTALL,FREE,CN,MAT,SIZES}=data
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
 const cut=(s,n=158)=>{s=s.replace(/\s+/g,' ').trim();if(s.length<=n)return s;s=s.slice(0,n);return s.slice(0,s.lastIndexOf(' ')).replace(/[,.:;]$/,'')+'.'}
 const first=s=>s.split(/(?<=[.!?])\s/)[0]
@@ -121,7 +121,7 @@ for(const k of ['alle',...Object.keys(CAT)]){
  urls.push({loc:url})
 }
 // Infosider
-for(const k of ['frakt','retur','storrelser']){
+for(const k of ['frakt','retur','storrelser','vilkar','personvern','kontakt']){
  const route='/info/'+k,url=SITE+route,r=await render(route)
  const text=await page.evaluate(()=>document.querySelector('#app p')?.textContent||'')
  page_({route,title:r.title,desc:cut(text),html:r.html,ld:[crumb([['Butikk',SITE+'/'],[r.title.split(' - ').slice(0,-1).join(' - '),url]])]})
@@ -145,5 +145,39 @@ ${urls.map(u=>`  <url>
 </urlset>
 `
 writeFileSync(path.join(PUB,'sitemap.xml'),sm)
+// Produktfeed til Google Merchant Center: én vare per farge og størrelse.
+// Frakt og retur ligger på kontoen i Merchant Center, ikke her.
+const GCAT={'t-skjorter':212,hoodies:212,capser:173,kopper:2169}
+const items=P.flatMap(p=>p.c.flatMap(c=>SIZES[p.k].map(s=>{
+ const e=ENTALL[p.k],klar=p.k!=='kopper',flere=SIZES[p.k].length>1,sid=flere?'-'+s.toLowerCase():''
+ const link=`${SITE}/produkt/${p.id}?farge=${c}${flere?'&str='+s:''}`
+ return `<item>
+<g:id>${p.id}-${c}${sid}</g:id>
+<g:item_group_id>${p.id}</g:item_group_id>
+<g:title>${esc(`${e[0].toUpperCase()+e.slice(1)} «${p.n}», ${CN[c].toLowerCase()}${flere?', '+s:''}`)}</g:title>
+<g:description>${esc(p.d+' '+MAT[p.k])}</g:description>
+<g:link>${esc(link)}</g:link>
+<g:canonical_link>${SITE}/produkt/${p.id}</g:canonical_link>
+<g:image_link>${SITE}/bilder/${p.id}-${c}.jpg</g:image_link>
+<g:availability>in_stock</g:availability>
+<g:price>${CAT[p.k][3]}.00 NOK</g:price>
+<g:condition>new</g:condition>
+<g:brand>Vestlien Marketing Merch</g:brand>
+<g:identifier_exists>no</g:identifier_exists>
+<g:google_product_category>${GCAT[p.k]}</g:google_product_category>
+<g:product_type>${esc(CAT[p.k][0])}</g:product_type>
+<g:color>${CN[c]}</g:color>${klar?`
+<g:size>${flere?s:'Én størrelse'}</g:size>
+<g:gender>unisex</g:gender>
+<g:age_group>adult</g:age_group>`:''}
+</item>`})))
+writeFileSync(path.join(PUB,'merchant-feed.xml'),`<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>
+<title>Vestlien Marketing Merch</title>
+<link>${SITE}/</link>
+<description>Klær og kopper for markedsførere</description>
+${items.join('\n')}
+</channel></rss>
+`)
 await browser.close();srv.close()
-console.log(`Ferdig: ${P.length} produkter, ${Object.values(images).flat().length} bilder, ${urls.length} URL-er i sitemap`)
+console.log(`Ferdig: ${P.length} produkter, ${Object.values(images).flat().length} bilder, ${urls.length} URL-er i sitemap, ${items.length} varer i feeden`)

@@ -24,3 +24,7 @@ npm i --prefix /tmp/byggeverktoy playwright-core @fontsource/geist @fontsource/g
 NODE_PATH=/tmp/byggeverktoy/node_modules node scripts/build-pages.mjs
 ```
 Krever Google Chrome (sett CHROME=/sti/til/chrome ved behov). Husk også catalog.mjs (prisene der er fasit i kassen).
+
+## Merchant Center (25.12.2026)
+Konto 5943825134 (marius@maverix.no), kun gratisoppføringer. Feed: https://nettbutikk.vestlien.no/merchant-feed.xml, lages av byggeskriptet (én vare per farge og størrelse). Variantlenker: /produkt/<id>?farge=navy&str=M.
+Ikke fjern `google-site-verification` i public/index.html. Selgerinfo ligger i `S` i public/index.html og i bunnlinjen.
